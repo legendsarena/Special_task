@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ClaimZone Special Task</title>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <style>
+    body {
+      background: #121212;
+      color: #ffffff;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      color: #ff66cc;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .btn {
+      background: #ff66cc;
+      color: #ffffff;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      margin-bottom: 30px;
+    }
+    input, select {
+      padding: 12px;
+      width: 90%;
+      max-width: 400px;
+      margin: 10px auto;
+      display: block;
+      border-radius: 6px;
+      border: none;
+    }
+    form {
+      background: #1f1f1f;
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎯 ClaimZone Special Task</h1>
+  <p>Complete this simple task and unlock <strong>3 hours of free gameplay</strong> in ClaimZone!</p>
+
+  <a href="https://singingfiles.com/show.php?l=0&u=2421068&id=58609" target="_blank">
+    <button class="btn">🔓 Start Samsung A53 Offer</button>
+  </a>
+
+  <form id="taskForm">
+    <input type="text" name="claimzone_username" placeholder="Enter ClaimZone Username" required>
+    <input type="text" name="telegram_username" placeholder="Telegram Username (optional)">
+    <select name="task" required>
+      <option value="" disabled selected>Select Task Completed</option>
+      <option value="Samsung A53 Offer">Samsung A53 Offer</option>
+    </select>
+    <button type="submit" class="btn">✅ Submit & Claim Reward</button>
+  </form>
+
+  <script>
+    (function() {
+      emailjs.init("LdeRlI_pU0fx7JFII");
+    })();
+
+    document.getElementById("taskForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      emailjs.send("service_ncwjddj", "template_l3xvvrm", {
+        claimzone_username: this.claimzone_username.value,
+        telegram_username: this.telegram_username.value,
+        task: this.task.value
+      }).then(function(response) {
+        alert("✅ Submitted! You'll receive your 3-hour reward after verification.");
+        document.getElementById("taskForm").reset();
+      }, function(error) {
+        alert("❌ Submission failed. Please try again.");
+      });
+    });
+  </script>
+
+</body>
+</html>
